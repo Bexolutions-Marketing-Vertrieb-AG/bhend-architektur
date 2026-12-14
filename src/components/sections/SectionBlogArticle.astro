@@ -10,8 +10,10 @@ import type {
   BlogFaqItem,
   BlogTocItem,
 } from "~/components/blog/types"
+import ContentImage from "~/components/common/ContentImage.astro"
 import { translate } from "~/lib/i18n"
 import { bf } from "~/lib/bf"
+import { contentImageWidths } from "~/lib/content-image"
 import { resolveReservationHref } from "~/lib/reservation"
 import type { ReservationMode } from "~/lib/reservation"
 import type { I18nString } from "~/types/i18n"
@@ -95,13 +97,15 @@ const href = resolveReservationHref({
   {
     image && (
       <div class="w-full">
-        <img
+        <ContentImage
           src={image}
           alt={alt}
           class="aspect-[1400/501] max-h-[32rem] w-full object-cover"
           width="1400"
           height="501"
           loading="eager"
+          fetchpriority="high"
+          displayWidth={contentImageWidths.enlarged}
           {...bf(`${section}.image`, "image", section, {
             presentation: "background",
           })}

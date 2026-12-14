@@ -1,7 +1,9 @@
 ---
 // SectionHero.astro — brand split hero (Home)
+import ContentImage from "~/components/common/ContentImage.astro"
 import { translate } from "~/lib/i18n"
 import { bf } from "~/lib/bf"
+import { contentImageWidths } from "~/lib/content-image"
 import { resolveReservationHref } from "~/lib/reservation"
 import type { ReservationMode } from "~/lib/reservation"
 import type { I18nString } from "~/types/i18n"
@@ -83,13 +85,15 @@ const href = resolveReservationHref({
     </div>
     {
       media && (
-        <img
+        <ContentImage
           src={media}
           alt={alt}
           class="h-full min-h-[320px] w-full object-cover lg:min-h-[650px]"
           width="685"
           height="650"
           loading="eager"
+          fetchpriority="high"
+          displayWidth={contentImageWidths.hero}
           {...bf("home.hero.image", "image", "hero")}
         />
       )

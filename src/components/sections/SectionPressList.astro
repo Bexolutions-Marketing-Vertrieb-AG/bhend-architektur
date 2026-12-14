@@ -1,7 +1,9 @@
 ---
 // SectionPressList.astro — Presse / Extern clippings (title + source + image stack + lightbox)
+import ContentImage from "~/components/common/ContentImage.astro"
 import { translate } from "~/lib/i18n"
 import { bf } from "~/lib/bf"
+import { contentImageWidths } from "~/lib/content-image"
 import type { I18nString } from "~/types/i18n"
 import type { Locale } from "~/config/locales"
 
@@ -29,6 +31,29 @@ interface Props {
 const { id = "pressList", title, heading, items = [], locale } = Astro.props
 const section = id
 const headline = translate(heading ?? title, locale)
+
+function pressImageAlt(
+  img: PressImage | undefined,
+  label: string,
+  index: number,
+): string {
+  const text = img ? translate(img.alt, locale) : ""
+  if (text) return text
+  const name = label || headline
+  return name ? `${name} ${index + 1}` : ""
+}
+
+const lightboxAlt = (() => {
+  for (const item of items) {
+    const label = translate(item.title, locale)
+    const images = (item.images ?? []).filter((image) => image.src)
+    for (let index = 0; index < images.length; index++) {
+      const alt = pressImageAlt(images[index], label, index)
+      if (alt) return alt
+    }
+  }
+  return ""
+})()
 ---
 
 <section
@@ -90,10 +115,10 @@ const headline = translate(heading ?? title, locale)
               {images.length > 0 && (
                 <div class="flex flex-col gap-4" data-press-item-gallery>
                   {images.map((img, index) => {
+                    const src = img.src
+                    if (!src) return null
                     const n = index + 1
-                    const alt =
-                      translate(img.alt, locale) ||
-                      (label ? `${label} ${n}` : "")
+                    const alt = pressImageAlt(img, label, index)
                     return (
                       <button
                         type="button"
@@ -104,12 +129,13 @@ const headline = translate(heading ?? title, locale)
                           alt ? `${alt} vergrössern` : "Bild vergrössern"
                         }
                       >
-                        <img
-                          src={img.src}
+                        <ContentImage
+                          src={src}
                           alt={alt}
                           class="w-full object-cover"
                           loading="lazy"
                           decoding="async"
+                          displayWidth={contentImageWidths.enlarged}
                           {...bf(`${itemSection}.image${n}`, "image", section)}
                         />
                       </button>
@@ -164,7 +190,7 @@ const headline = translate(heading ?? title, locale)
       </button>
       <img
         src=""
-        alt=""
+        alt={lightboxAlt}
         class="max-h-[78vh] max-w-full touch-pan-y object-contain md:max-h-[90vh]"
         data-press-lightbox-img
       />
@@ -265,7 +291,7 @@ const headline = translate(heading ?? title, locale)
       const img = images[nextIndex]
       if (!img) return
       lightboxImg.src = img.currentSrc || img.src
-      lightboxImg.alt = img.alt || ""
+      if (img.alt) lightboxImg.alt = img.alt
       syncNav(images.length)
     }
 
@@ -356,7 +382,6 @@ const headline = translate(heading ?? title, locale)
         root.appendChild(dialog)
       }
       lightboxImg.removeAttribute("src")
-      lightboxImg.alt = ""
       activeGallery = null
     })
   }

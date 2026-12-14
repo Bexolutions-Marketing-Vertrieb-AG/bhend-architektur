@@ -2,6 +2,7 @@
 // SectionProjectFeed.astro — category listing; projects injected by [...slug].astro
 import { translate } from "~/lib/i18n"
 import { bf } from "~/lib/bf"
+import { contentImageSrc, contentImageWidths } from "~/lib/content-image"
 import SectionProjectCard from "./SectionProjectCard.astro"
 import type { I18nString } from "~/types/i18n"
 import type { Locale } from "~/config/locales"
@@ -255,8 +256,21 @@ const yearOptions = ["", ...years]
             {projects.map((project) => (
               <SectionProjectCard
                 {...project}
+                renderImage={contentImageSrc(
+                  project.renderImage,
+                  contentImageWidths.thumb,
+                )}
+                mainImage={contentImageSrc(
+                  project.mainImage,
+                  contentImageWidths.thumb,
+                )}
+                gallery={project.gallery?.map((item) => ({
+                  ...item,
+                  src: contentImageSrc(item.src, contentImageWidths.thumb),
+                }))}
                 category={project.category ?? category}
                 phase={project.phase ?? phase}
+                titleLevel="h2"
                 locale={locale}
               />
             ))}

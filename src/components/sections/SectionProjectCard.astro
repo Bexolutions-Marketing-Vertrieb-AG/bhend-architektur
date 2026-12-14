@@ -2,6 +2,7 @@
 // SectionProjectCard.astro — single architectural project row (aktuell / referenz)
 import { translate } from "~/lib/i18n"
 import { bf } from "~/lib/bf"
+import { contentImageSrc, contentImageWidths } from "~/lib/content-image"
 import type { I18nString } from "~/types/i18n"
 import type { Locale } from "~/config/locales"
 import type { ProjectCategory } from "~/config/projects"
@@ -28,6 +29,8 @@ interface Props {
   gallery?: GalleryItem[]
   phase?: "aktuell" | "referenz"
   category?: ProjectCategory
+  /** Listings already have a page h1. Detail pages use h1. */
+  titleLevel?: "h1" | "h2"
   locale: Locale
 }
 
@@ -46,6 +49,7 @@ const {
   gallery = [],
   phase: phaseProp,
   category,
+  titleLevel = "h1",
   locale,
 } = Astro.props
 
@@ -53,6 +57,7 @@ const projectId = (id ?? "project").trim() || "project"
 const section = `project.${projectId}`
 const phase = phaseProp ?? (category ? projectPhase(category) : "aktuell")
 const headline = translate(title, locale)
+const TitleTag = titleLevel
 const sub = translate(subcategory, locale)
 const place = translate(location, locale)
 const yearLabel =
@@ -67,6 +72,21 @@ for (const item of gallery) {
   if (item.src && !slides.some((s) => s.src === item.src)) slides.push(item)
 }
 const radioName = `pg-${projectId}`
+
+/** Feed may already pass an `/_image` URL. Recover the public path first. */
+function sourcePath(src: string | undefined): string | undefined {
+  if (!src || !src.startsWith("/_image?")) return src
+  const href = new URL(src, "http://localhost").searchParams.get("href")
+  return href?.startsWith("/") ? href : src
+}
+
+function thumbSrc(src: string | undefined): string | undefined {
+  return contentImageSrc(sourcePath(src), contentImageWidths.thumb) ?? src
+}
+
+function enlargedSrc(src: string | undefined): string | undefined {
+  return contentImageSrc(sourcePath(src), contentImageWidths.enlarged) ?? src
+}
 ---
 
 <article
@@ -88,12 +108,12 @@ const radioName = `pg-${projectId}`
   <div class="flex flex-col gap-4">
     {
       headline && (
-        <h2
+        <TitleTag
           class="font-display text-[1.75rem] leading-10 font-bold tracking-tight md:text-[2rem]"
           {...bf(`${section}.title`, "style_target", "projectFeed")}
         >
           {headline}
-        </h2>
+        </TitleTag>
       )
     }
     <ul
@@ -184,7 +204,7 @@ const radioName = `pg-${projectId}`
     {
       phase === "aktuell" && renderImage && (
         <img
-          src={renderImage}
+          src={thumbSrc(renderImage)}
           alt={renderAlt}
           class="mt-2 w-full object-cover"
           loading="lazy"
@@ -231,7 +251,8 @@ const radioName = `pg-${projectId}`
                   tabindex="-1"
                 />
                 <img
-                  src={item.src}
+                  src={thumbSrc(item.src)}
+                  data-enlarged-src={enlargedSrc(item.src)}
                   alt={alt}
                   class="project-gallery-main"
                   loading={index === 0 ? "eager" : "lazy"}
@@ -263,8 +284,8 @@ const radioName = `pg-${projectId}`
                   aria-label={alt}
                 >
                   <img
-                    src={item.src}
-                    alt=""
+                    src={thumbSrc(item.src)}
+                    alt={alt}
                     class="pointer-events-none h-full w-full object-cover"
                     loading="lazy"
                     decoding="async"
@@ -316,7 +337,7 @@ const radioName = `pg-${projectId}`
             </button>
             <img
               src=""
-              alt=""
+              alt={translate(slides[0]?.alt, locale) || `${headline} 1`}
               class="max-h-[78vh] max-w-full touch-pan-y object-contain md:max-h-[90vh]"
               data-project-lightbox-img
             />
@@ -508,8 +529,8 @@ const radioName = `pg-${projectId}`
       radios[nextIndex]!.checked = true
       const img = galleryImageAt(root, nextIndex)
       if (!img?.src) return
-      lightboxImg.src = img.currentSrc || img.src
-      lightboxImg.alt = img.alt || ""
+      lightboxImg.src = img.dataset.enlargedSrc || img.currentSrc || img.src
+      if (img.alt) lightboxImg.alt = img.alt
       syncDots()
     }
 
@@ -630,7 +651,6 @@ const radioName = `pg-${projectId}`
         root.appendChild(dialog)
       }
       lightboxImg.removeAttribute("src")
-      lightboxImg.alt = ""
     })
   }
 

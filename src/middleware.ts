@@ -34,6 +34,10 @@ async function targetPath(pathname: string): Promise<string> {
 export const onRequest = defineMiddleware(async (context, next) => {
   const pathname = context.url.pathname
   const isApi = pathname.startsWith("/api/")
+  const vercelEnv = process.env["VERCEL_ENV"]
+  const isProduction = vercelEnv === "production"
+  // Operator welcome stays available outside production (dev, mock, preview, e2e).
+  const isSetupPath = pathname === "/setup" || pathname === "/setup/"
 
   if (!isApi) {
     const path = await targetPath(pathname)
@@ -41,7 +45,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
     if (ALIAS_HOSTS.has(context.url.hostname)) {
       return context.redirect(`${CANONICAL_ORIGIN}${path}${query}`, 301)
     }
-    if (path !== pathname) {
+    // Do not canonicalize `/setup/` to `/setup` in production — that request must 404.
+    if (!(isProduction && isSetupPath) && path !== pathname) {
       return context.redirect(`${path}${query}`, 301)
     }
   }
@@ -50,7 +55,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
     context.cache.set(false)
   }
 
-  const response = await next()
+  const response =
+    isProduction && isSetupPath ? await next("/404") : await next()
 
   // API + Astro-handled 404s must not be CDN-cached. Static `/_astro` 404s may
   // still bypass this middleware — skew + short HTML swr + check:asset-links.
@@ -60,9 +66,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     response.headers.set("Vercel-CDN-Cache-Control", "no-store")
   }
 
-  const vercelEnv = process.env["VERCEL_ENV"]
   const forceNoindex = process.env["NOINDEX"] === "true"
-  const isProduction = vercelEnv === "production"
   // Operator welcome + orphan blog list (hub is /blog). Detail /posts/{id} stays indexed.
   const isOperatorOrOrphanPath =
     pathname === "/setup" ||

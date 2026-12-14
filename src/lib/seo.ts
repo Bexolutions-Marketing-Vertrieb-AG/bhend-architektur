@@ -36,10 +36,19 @@ export type SeoData = {
   jsonLd: Record<string, unknown>
 }
 
-function truncate(text: string, max: number): string {
+export function truncate(text: string, max: number): string {
   const clean = text.trim()
   if (clean.length <= max) return clean
-  return `${clean.slice(0, max - 1).trimEnd()}…`
+  const head = clean.slice(0, max)
+  let boundary = -1
+  for (let index = head.length - 1; index > 0; index -= 1) {
+    if (/\s/.test(head.charAt(index))) {
+      boundary = index
+      break
+    }
+  }
+  const cut = boundary > 0 ? head.slice(0, boundary) : clean.slice(0, max - 1)
+  return `${cut.trimEnd()}…`
 }
 
 /** Append site name when the document title does not already include the brand. */
