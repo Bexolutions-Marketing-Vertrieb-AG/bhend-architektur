@@ -1,7 +1,9 @@
 ---
 // SectionProjectCarousel.astro — project category band with prev/next controls
+import ContentImage from "~/components/common/ContentImage.astro"
 import { translate } from "~/lib/i18n"
 import { bf } from "~/lib/bf"
+import { contentImageWidths } from "~/lib/content-image"
 import type { I18nString } from "~/types/i18n"
 import type { Locale } from "~/config/locales"
 
@@ -78,13 +80,14 @@ const slideCount = items.length
                 >
                   <div class="mx-auto max-w-[1138px]">
                     {item.image && (
-                      <img
+                      <ContentImage
                         src={item.image}
                         alt={alt}
                         class="mb-6 h-[350px] w-full object-cover object-top md:aspect-[1138/640] md:h-auto"
                         width="1138"
                         height="640"
                         loading={index === 0 ? "eager" : "lazy"}
+                        displayWidth={contentImageWidths.enlarged}
                         {...bf(
                           `home.${section}.item${n}.image`,
                           "image",

@@ -5,10 +5,9 @@ import Navigation from "~/components/layout/Navigation.astro"
 import JsonLd from "~/components/seo/JsonLd.astro"
 import type { Locale } from "~/config/locales"
 import {
-  organizationLogo,
+  absoluteUrl,
   organizationName,
   organizationProfile,
-  organizationRating,
   siteDescription,
   siteName,
   siteUrl,
@@ -21,16 +20,20 @@ interface Props {
 
 const { locale } = Astro.props
 const profile = organizationProfile()
-const rating = organizationRating()
 
 const orgGraph = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       name: organizationName(),
       url: siteUrl(),
-      logo: organizationLogo(),
+      logo: absoluteUrl("/images/logo.png"),
+      sameAs: [
+        "https://www.linkedin.com/company/bhend-architektur/",
+        "https://www.facebook.com/Bhend.Architektur",
+        "https://www.instagram.com/bhend.architektur/",
+      ],
       telephone: profile.telephone,
       email: profile.email,
       address: {
@@ -40,13 +43,6 @@ const orgGraph = {
         addressRegion: profile.addressRegion,
         postalCode: profile.postalCode,
         addressCountry: profile.addressCountry,
-      },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: rating.ratingValue,
-        reviewCount: rating.reviewCount,
-        bestRating: rating.bestRating,
-        worstRating: rating.worstRating,
       },
     },
     {
@@ -95,17 +91,12 @@ const orgGraph = {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
     <slot name="head" />
     <JsonLd data={orgGraph} />
     <ConsentScripts />
   </head>
   <body class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only">Zum Inhalt springen</a>
     <Navigation locale={locale} />
     <slot />
     <Footer locale={locale} />

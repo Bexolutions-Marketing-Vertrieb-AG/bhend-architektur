@@ -1,7 +1,9 @@
 ---
 // SectionPageHero.astro — page title + full-width banner image
+import ContentImage from "~/components/common/ContentImage.astro"
 import { translate } from "~/lib/i18n"
 import { bf } from "~/lib/bf"
+import { contentImageWidths } from "~/lib/content-image"
 import type { I18nString } from "~/types/i18n"
 import type { Locale } from "~/config/locales"
 
@@ -37,13 +39,15 @@ const alt = translate(imageAlt, locale)
     }
     {
       image && (
-        <img
+        <ContentImage
           src={image}
           alt={alt}
           class="aspect-[1200/629] w-full object-cover"
           width="1200"
           height="629"
           loading="eager"
+          fetchpriority="high"
+          displayWidth={contentImageWidths.enlarged}
           {...bf(`${section}.image`, "image", section)}
         />
       )

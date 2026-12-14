@@ -1,0 +1,40 @@
+---
+import { contentImageSrc, contentImageWidths } from "~/lib/content-image"
+
+interface Props {
+  src: string
+  alt: string
+  /** Pixel width of the WebP request. Clamped to 1600. */
+  displayWidth?: number
+  class?: string
+  width?: number | string
+  height?: number | string
+  loading?: "eager" | "lazy"
+  decoding?: "async" | "auto" | "sync"
+  fetchpriority?: "high" | "low" | "auto"
+  "data-bf-id"?: string
+  "data-bf-kind"?: string
+  "data-bf-section"?: string
+  "data-bf-presentation"?: string
+}
+
+const {
+  src,
+  alt,
+  displayWidth = contentImageWidths.thumb,
+  class: className,
+  ...attrs
+} = Astro.props
+const webp = contentImageSrc(src, displayWidth)
+---
+
+{
+  webp && webp !== src ? (
+    <picture class="contents">
+      <source srcset={webp} type="image/webp" />
+      <img src={src} alt={alt} class={className} {...attrs} />
+    </picture>
+  ) : (
+    <img src={src} alt={alt} class={className} {...attrs} />
+  )
+}

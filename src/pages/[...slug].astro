@@ -101,7 +101,7 @@ const seo = buildPageSeo({
     <Seo {...seo} />
     <JsonLd data={seo.jsonLd} />
   </Fragment>
-  <main>
+  <main id="main">
     <span class="sr-only">{translate(page.title, locale)}</span>
     {sections.map((section) => <AnySection data={section} locale={locale} />)}
   </main>

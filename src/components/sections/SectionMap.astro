@@ -36,16 +36,19 @@ const title = translate(mapTitle, locale) || alt || "Standort"
       mapEmbedUrl ? (
         <div
           class="border-brand-200 relative aspect-[16/9] min-h-[16rem] w-full overflow-hidden rounded-xl border bg-white shadow-sm"
+          data-map-placeholder
+          data-map-src={mapEmbedUrl}
+          data-map-title={title}
           {...bf(`home.${section}.map`, "container", section)}
         >
-          <iframe
-            src={mapEmbedUrl}
-            title={title}
-            class="absolute inset-0 h-full w-full border-0"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          />
+          <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
+            <p class="text-muted max-w-sm text-sm">
+              Die Karte wird erst nach Ihrem Klick von Google geladen.
+            </p>
+            <button type="button" class="btn-primary" data-map-load>
+              Karte laden
+            </button>
+          </div>
         </div>
       ) : (
         image && (
@@ -63,3 +66,25 @@ const title = translate(mapTitle, locale) || alt || "Standort"
     }
   </div>
 </section>
+
+<script>
+  for (const slot of document.querySelectorAll("[data-map-placeholder]")) {
+    if (!(slot instanceof HTMLElement) || slot.dataset.mapBound === "1") {
+      continue
+    }
+    const trigger = slot.querySelector("[data-map-load]")
+    if (!(trigger instanceof HTMLButtonElement)) continue
+    slot.dataset.mapBound = "1"
+    trigger.addEventListener("click", () => {
+      const src = slot.dataset.mapSrc
+      if (!src) return
+      const frame = document.createElement("iframe")
+      frame.title = slot.dataset.mapTitle || "Karte"
+      frame.className = "absolute inset-0 h-full w-full border-0"
+      frame.referrerPolicy = "no-referrer-when-downgrade"
+      frame.allowFullscreen = true
+      frame.src = src
+      slot.replaceChildren(frame)
+    })
+  }
+</script>

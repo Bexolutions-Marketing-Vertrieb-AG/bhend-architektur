@@ -13,6 +13,12 @@ importers:
       "@astrojs/vercel":
         specifier: 11.0.3
         version: 11.0.3(astro@7.1.4(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3)(@types/node@24.13.3)(@vercel/functions@3.7.6)(jiti@2.7.0)(yaml@2.9.0))
+      "@fontsource/open-sans":
+        specifier: ^5.3.1
+        version: 5.3.1
+      "@fontsource/roboto-condensed":
+        specifier: ^5.3.1
+        version: 5.3.1
       "@tailwindcss/vite":
         specifier: ^4.3.3
         version: 4.3.3(vite@8.1.5(@types/node@24.13.3)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.0))
@@ -753,6 +759,18 @@ packages:
         integrity: sha512-+CNAzxglkrpNf/kKywqQfk74QjtceuOE7Qm+AF8miRvPF/wmmK5+OJOgVh3AVTT3RP2mH3+FOaxlE5v72owk0A==,
       }
     engines: { node: ^20.19.0 || ^22.13.0 || >=24 }
+
+  "@fontsource/open-sans@5.3.1":
+    resolution:
+      {
+        integrity: sha512-wlDkPKQM9qrD98W/7UfeAMv3fBcBX8WZo+EqhFK4ePRCvEAe1LELSz6KJ1UQYa44x9fTXMBOolQZ8lsGx4Q5Rw==,
+      }
+
+  "@fontsource/roboto-condensed@5.3.1":
+    resolution:
+      {
+        integrity: sha512-uWz54LSphXgRPyJ4o/bDA7QVnBdj3YH9K9urRfq8FZBVFncwjQ2FZPJINlRp9BQyjsWv+PGvasxR2a8gKjcrOA==,
+      }
 
   "@humanfs/core@0.19.2":
     resolution:
@@ -5975,6 +5993,10 @@ snapshots:
     dependencies:
       "@eslint/core": 1.2.1
       levn: 0.4.1
+
+  "@fontsource/open-sans@5.3.1": {}
+
+  "@fontsource/roboto-condensed@5.3.1": {}
 
   "@humanfs/core@0.19.2":
     dependencies:

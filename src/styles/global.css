@@ -1,4 +1,10 @@
 @import "tailwindcss";
+@import "@fontsource/open-sans/latin-400.css";
+@import "@fontsource/open-sans/latin-500.css";
+@import "@fontsource/open-sans/latin-600.css";
+@import "@fontsource/open-sans/latin-700.css";
+@import "@fontsource/roboto-condensed/latin-400.css";
+@import "@fontsource/roboto-condensed/latin-700.css";
 
 /*
  * Design tokens from Figma Design System (Bhend Architektur).
@@ -325,4 +331,21 @@
   .nav-dropdown.is-active .nav-dropdown-trigger {
     @apply text-brand-500;
   }
+}
+
+/* Unlayered so this beats `.sr-only` (clip-path, 1px box) on keyboard focus. */
+a[href="#main"]:focus {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  background-color: white;
+  color: var(--color-ink);
 }

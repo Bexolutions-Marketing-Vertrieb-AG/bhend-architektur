@@ -1,7 +1,9 @@
 ---
 // SectionSplit.astro — image + text (optional list / CTA / caption)
+import ContentImage from "~/components/common/ContentImage.astro"
 import { translate } from "~/lib/i18n"
 import { bf } from "~/lib/bf"
+import { contentImageWidths } from "~/lib/content-image"
 import { fotografCreditParts } from "~/lib/photo-credit"
 import { resolveReservationHref } from "~/lib/reservation"
 import type { ReservationMode } from "~/lib/reservation"
@@ -92,13 +94,14 @@ const imageFirst = imagePosition === "left"
       {
         image && (
           <div>
-            <img
+            <ContentImage
               src={image}
               alt={alt}
               class="aspect-[580/650] w-full object-cover"
               width="580"
               height="650"
               loading="lazy"
+              displayWidth={contentImageWidths.split}
               {...bf(`home.${section}.image`, "image", section)}
             />
           </div>

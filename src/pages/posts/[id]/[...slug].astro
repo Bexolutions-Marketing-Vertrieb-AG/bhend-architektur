@@ -85,7 +85,7 @@ const hasArticleSection = post.sections.some(
     <Seo {...seo} />
     <JsonLd data={seo.jsonLd} />
   </Fragment>
-  <main>
+  <main id="main">
     {
       post.sections.map((section) => (
         <AnySection data={section} locale={locale} />
