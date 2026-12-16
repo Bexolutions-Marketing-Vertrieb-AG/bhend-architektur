@@ -349,3 +349,12 @@ a[href="#main"]:focus {
   background-color: white;
   color: var(--color-ink);
 }
+
+/*
+ * ContentImage wraps <img> in `<picture class="contents">`. Without this, the
+ * <source> becomes an empty grid/flex item and pushes the image to the next
+ * row (home hero stacked under the title on desktop).
+ */
+picture > source {
+  display: none;
+}
