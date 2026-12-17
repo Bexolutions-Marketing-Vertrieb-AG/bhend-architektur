@@ -97,7 +97,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
         "img-src 'self' data: https: blob:",
         "font-src 'self' data:",
         "style-src 'self' 'unsafe-inline'",
-        "script-src 'self' 'unsafe-inline'",
+        "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
         "connect-src 'self' https:",
         "frame-src 'self' https://www.google.com https://maps.google.com https://www.google.ch",
         "frame-ancestors 'none'",

@@ -1,0 +1,211 @@
+---
+const GA_MEASUREMENT_ID = "G-PLJ6KQZP6E"
+---
+
+<div
+  data-cookie-banner
+  data-ga-id={GA_MEASUREMENT_ID}
+  hidden
+  role="dialog"
+  aria-labelledby="cookie-banner-title"
+  aria-describedby="cookie-banner-text"
+  tabindex="-1"
+  class="border-brand-200 fixed inset-x-0 bottom-0 z-[60] border-t bg-white shadow-[0_-8px_32px_rgba(0,0,0,0.12)]"
+>
+  <div
+    class="container-wide flex flex-col gap-6 py-6 md:flex-row md:items-center md:justify-between md:gap-10"
+  >
+    <div class="flex items-start gap-5">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="40"
+        height="40"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="text-brand-700 hidden size-10 shrink-0 sm:block"
+      >
+        <path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-4-4 1 1 0 0 0-1-1Z"
+        ></path>
+        <path d="M8.5 9.5h.01M15 15h.01M9 15.5h.01M12.5 12h.01"></path>
+      </svg>
+      <span class="bg-brand-200 hidden w-px self-stretch sm:block"></span>
+      <div>
+        <h2
+          id="cookie-banner-title"
+          class="font-display text-ink text-2xl leading-8 font-bold tracking-tight"
+        >
+          Diese Website verwendet Cookies
+        </h2>
+        <p
+          id="cookie-banner-text"
+          class="text-ink mt-2 max-w-3xl font-sans text-base leading-normal"
+        >
+          Wir verwenden Cookies, um die Funktionalität unserer Website
+          sicherzustellen und Ihr Nutzungserlebnis zu verbessern. Weitere
+          Informationen finden Sie in unserer{" "}
+          <a
+            href="/datenschutz"
+            class="text-brand-700 underline underline-offset-2"
+            >Datenschutzerklärung</a
+          >.
+        </p>
+      </div>
+    </div>
+    <div class="flex flex-col gap-3 sm:shrink-0 sm:flex-row">
+      <button
+        type="button"
+        data-cookie-accept
+        class="btn-primary focus-visible:outline-ink cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        Einverstanden
+      </button>
+      <button
+        type="button"
+        data-cookie-decline
+        class="border-brand-500 text-ink enter:bg-brand-50 focus-visible:outline-ink inline-flex cursor-pointer items-center justify-center border px-8 py-3.5 text-sm font-semibold tracking-wide uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        Ablehnen
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  // Consent Mode defaults to denied; gtag.js is only fetched after "Einverstanden".
+  ;(function () {
+    const banner = document.querySelector("[data-cookie-banner]")
+    if (!banner) return
+    const gaId = banner.getAttribute("data-ga-id")
+    const KEY = "cookie-consent"
+
+    function read() {
+      try {
+        return localStorage.getItem(KEY)
+      } catch {
+        return null
+      }
+    }
+    function write(value) {
+      try {
+        localStorage.setItem(KEY, value)
+      } catch {
+        // Storage blocked: the choice only lasts for this page view.
+      }
+    }
+
+    window.dataLayer = window.dataLayer || []
+    function gtag() {
+      // gtag.js only accepts the Arguments object, not a rest-parameter array.
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer.push(arguments)
+    }
+    gtag("consent", "default", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    })
+
+    let granted = false
+
+    function grant() {
+      gtag("consent", "update", { analytics_storage: "granted" })
+      if (granted) return
+      granted = true
+      gtag("js", new Date())
+      gtag("config", gaId, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      })
+      const script = document.createElement("script")
+      script.async = true
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + gaId
+      document.head.appendChild(script)
+    }
+
+    function revoke() {
+      if (granted) gtag("consent", "update", { analytics_storage: "denied" })
+      granted = false
+      const host = location.hostname
+      const parts = host.split(".")
+      const domains = ["", host, "." + host]
+      if (parts.length > 2) domains.push("." + parts.slice(-2).join("."))
+      document.cookie.split(";").forEach(function (cookie) {
+        const name = cookie.split("=")[0].trim()
+        if (name.indexOf("_ga") !== 0) return
+        domains.forEach(function (domain) {
+          document.cookie =
+            name +
+            "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" +
+            (domain ? "; domain=" + domain : "")
+        })
+      })
+    }
+
+    function show(focus) {
+      banner.hidden = false
+      if (focus) banner.focus()
+    }
+
+    function choose(value) {
+      write(value)
+      banner.hidden = true
+      if (value === "accepted") grant()
+      else revoke()
+    }
+
+    banner
+      .querySelector("[data-cookie-accept]")
+      .addEventListener("click", function () {
+        choose("accepted")
+      })
+    banner
+      .querySelector("[data-cookie-decline]")
+      .addEventListener("click", function () {
+        choose("declined")
+      })
+
+    document.addEventListener("click", function (event) {
+      const target = event.target
+      if (!(target instanceof Element)) return
+
+      if (target.closest("[data-cookie-settings]")) {
+        show(true)
+        return
+      }
+
+      const link = target.closest("a[href]")
+      if (!link) return
+      const href = link.getAttribute("href") || ""
+      let name = ""
+      if (/^mailto:/i.test(href)) name = "click_email"
+      else if (/^tel:/i.test(href)) name = "click_phone"
+      else if (
+        /^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(
+          href,
+        )
+      )
+        name = "click_whatsapp"
+      if (name) track(name, {})
+    })
+
+    function track(name, params) {
+      if (granted) gtag("event", name, params)
+    }
+    document.addEventListener("site:track", function (event) {
+      const detail = event.detail
+      if (detail && typeof detail.name === "string") {
+        track(detail.name, detail.params || {})
+      }
+    })
+
+    const stored = read()
+    if (stored === "accepted") grant()
+    else if (stored !== "declined") show(false)
+  })()
+</script>

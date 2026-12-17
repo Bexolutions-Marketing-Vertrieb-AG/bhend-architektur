@@ -10,7 +10,10 @@
   },
   "img": "/images/impressum/photo.jpg",
   "keywords": ["impressum", "kontakt", "rechtliches"],
-  "head": {},
+  "head": {
+    "title": "Impressum",
+    "description": "Impressum und rechtliche Angaben der Bhend Architektur AG, Zofingerstrasse 43, 4665 Oftringen. Kontakt und Firmendaten."
+  },
   "sections": [
     {
       "id": "impressum",
@@ -20,17 +23,35 @@
         "en": "Gebäudeecke mit blauem Himmel — Bhend Architektur"
       },
       "contactHeading": {
-        "de": "Kontaktadresse",
-        "en": "Kontaktadresse"
+        "de": "Betreiberin der Website",
+        "en": "Betreiberin der Website"
       },
       "address": {
-        "de": "Bhend Architektur AG\nZofingerstrasse 43\n4665 Oftringen\nSchweiz",
-        "en": "Bhend Architektur AG\nZofingerstrasse 43\n4665 Oftringen\nSchweiz"
+        "de": "Bhend Architektur AG\nZofingerstrasse 43\n4665 Oftringen, Schweiz",
+        "en": "Bhend Architektur AG\nZofingerstrasse 43\n4665 Oftringen, Schweiz"
       },
       "email": "info@bhend-architektur.ch",
       "phone": "+41 62 798 00 00",
       "phoneTel": "tel:+41627980000",
       "blocks": [
+        {
+          "id": "website",
+          "body": {
+            "de": "<p>Website: <a href=\"https://www.bhend-architektur.ch\">www.bhend-architektur.ch</a></p>",
+            "en": "<p>Website: <a href=\"https://www.bhend-architektur.ch\">www.bhend-architektur.ch</a></p>"
+          }
+        },
+        {
+          "id": "handelsregister",
+          "heading": {
+            "de": "Handelsregister und Steuern",
+            "en": "Handelsregister und Steuern"
+          },
+          "body": {
+            "de": "UID: CHE-443.394.873\nHandelsregister: Kanton Aargau, Sitz Oftringen\nMWST-Nr.: CHE-443.394.873 MWST",
+            "en": "UID: CHE-443.394.873\nHandelsregister: Kanton Aargau, Sitz Oftringen\nMWST-Nr.: CHE-443.394.873 MWST"
+          }
+        },
         {
           "id": "vertretung",
           "heading": {
@@ -38,41 +59,30 @@
             "en": "Vertretungsberechtigte Personen"
           },
           "body": {
-            "de": "Ulrich Bhend, Geschäftsführer\nMicha Bhend, Gesellschafter\nThomas Schweizer, Gesellschafter\nPatrick Zingg, Gesellschafter",
-            "en": "Ulrich Bhend, Geschäftsführer\nMicha Bhend, Gesellschafter\nThomas Schweizer, Gesellschafter\nPatrick Zingg, Gesellschafter"
+            "de": "Ulrich Bhend, Präsident des Verwaltungsrates\nMicha Bhend\nThomas Schweizer\nPatrick Zingg",
+            "en": "Ulrich Bhend, Präsident des Verwaltungsrates\nMicha Bhend\nThomas Schweizer\nPatrick Zingg"
           }
         },
         {
-          "id": "handelsregister",
+          "id": "umsetzung",
           "heading": {
-            "de": "Handelsregistereintrag",
-            "en": "Handelsregistereintrag"
+            "de": "Umsetzung und Betreuung der Website",
+            "en": "Umsetzung und Betreuung der Website"
           },
           "body": {
-            "de": "Eingetragener Firmenname: Bhend Architektur AG\nNummer: CHE-443.394.873",
-            "en": "Eingetragener Firmenname: Bhend Architektur AG\nNummer: CHE-443.394.873"
-          }
-        },
-        {
-          "id": "mwst",
-          "heading": {
-            "de": "Mehrwertsteuernummer",
-            "en": "Mehrwertsteuernummer"
-          },
-          "body": {
-            "de": "CHE-443.394.873",
-            "en": "CHE-443.394.873"
+            "de": "<p>Betreuung der Website und des Online-Marketings: Bexolutions Marketing und Vertrieb AG, Fabrikweg 1a, 5502 Hunzenschwil, <a href=\"https://www.bexolutions.ch\">www.bexolutions.ch</a>.</p><p>Bexolutions unterstützt Unternehmen in der Schweiz dabei, online gefunden zu werden und Anfragen zu gewinnen: mit Websites, Suchmaschinenoptimierung (SEO) und Sichtbarkeit in KI-Antworten (GEO), Fachbeiträgen, dem Google-Unternehmensprofil und LinkedIn.</p>",
+            "en": "<p>Betreuung der Website und des Online-Marketings: Bexolutions Marketing und Vertrieb AG, Fabrikweg 1a, 5502 Hunzenschwil, <a href=\"https://www.bexolutions.ch\">www.bexolutions.ch</a>.</p><p>Bexolutions unterstützt Unternehmen in der Schweiz dabei, online gefunden zu werden und Anfragen zu gewinnen: mit Websites, Suchmaschinenoptimierung (SEO) und Sichtbarkeit in KI-Antworten (GEO), Fachbeiträgen, dem Google-Unternehmensprofil und LinkedIn.</p>"
           }
         },
         {
           "id": "haftung",
           "heading": {
-            "de": "Haftungsausschluss",
-            "en": "Haftungsausschluss"
+            "de": "Haftung für Inhalte",
+            "en": "Haftung für Inhalte"
           },
           "body": {
-            "de": "Der Autor übernimmt keinerlei Gewähr hinsichtlich der inhaltlichen Richtigkeit, Genauigkeit, Aktualität, Zuverlässigkeit und Vollständigkeit der Informationen. Haftungsansprüche gegen den Autor wegen Schäden materieller oder immaterieller Art, welche aus dem Zugriff oder der Nutzung bzw. Nichtnutzung der veröffentlichten Informationen, durch Missbrauch der Verbindung oder durch technische Störungen entstanden sind, werden ausgeschlossen. Alle Angebote sind unverbindlich. Der Autor behält es sich ausdrücklich vor, Teile der Seiten oder das gesamte Angebot ohne gesonderte Ankündigung zu verändern, zu ergänzen, zu löschen oder die Veröffentlichung zeitweise oder endgültig einzustellen.",
-            "en": "Der Autor übernimmt keinerlei Gewähr hinsichtlich der inhaltlichen Richtigkeit, Genauigkeit, Aktualität, Zuverlässigkeit und Vollständigkeit der Informationen. Haftungsansprüche gegen den Autor wegen Schäden materieller oder immaterieller Art, welche aus dem Zugriff oder der Nutzung bzw. Nichtnutzung der veröffentlichten Informationen, durch Missbrauch der Verbindung oder durch technische Störungen entstanden sind, werden ausgeschlossen. Alle Angebote sind unverbindlich. Der Autor behält es sich ausdrücklich vor, Teile der Seiten oder das gesamte Angebot ohne gesonderte Ankündigung zu verändern, zu ergänzen, zu löschen oder die Veröffentlichung zeitweise oder endgültig einzustellen."
+            "de": "Die Bhend Architektur AG erstellt die Inhalte dieser Website mit Sorgfalt. Für Richtigkeit, Vollständigkeit und Aktualität können wir keine Gewähr übernehmen. Angaben zu Projekten, Leistungen und Terminen sind unverbindlich, sofern sie nicht ausdrücklich als verbindlich bezeichnet sind.",
+            "en": "Die Bhend Architektur AG erstellt die Inhalte dieser Website mit Sorgfalt. Für Richtigkeit, Vollständigkeit und Aktualität können wir keine Gewähr übernehmen. Angaben zu Projekten, Leistungen und Terminen sind unverbindlich, sofern sie nicht ausdrücklich als verbindlich bezeichnet sind."
           }
         },
         {
@@ -82,19 +92,30 @@
             "en": "Haftung für Links"
           },
           "body": {
-            "de": "Verweise und Links auf Webseiten Dritter liegen ausserhalb unseres Verantwortungsbereichs Es wird jegliche Verantwortung für solche Webseiten abgelehnt. Der Zugriff und die Nutzung solcher Webseiten erfolgen auf eigene Gefahr des Nutzers oder der Nutzerin.",
-            "en": "Verweise und Links auf Webseiten Dritter liegen ausserhalb unseres Verantwortungsbereichs Es wird jegliche Verantwortung für solche Webseiten abgelehnt. Der Zugriff und die Nutzung solcher Webseiten erfolgen auf eigene Gefahr des Nutzers oder der Nutzerin."
+            "de": "Unsere Website enthält Links zu Seiten Dritter, zum Beispiel zu Facebook, Instagram, LinkedIn und WhatsApp. Auf deren Inhalte haben wir keinen Einfluss. Verantwortlich ist jeweils der Anbieter der verlinkten Seite. Zum Zeitpunkt der Verlinkung waren uns keine Rechtsverstösse bekannt.",
+            "en": "Unsere Website enthält Links zu Seiten Dritter, zum Beispiel zu Facebook, Instagram, LinkedIn und WhatsApp. Auf deren Inhalte haben wir keinen Einfluss. Verantwortlich ist jeweils der Anbieter der verlinkten Seite. Zum Zeitpunkt der Verlinkung waren uns keine Rechtsverstösse bekannt."
           }
         },
         {
           "id": "urheberrechte",
           "heading": {
-            "de": "Urheberrechte",
-            "en": "Urheberrechte"
+            "de": "Urheberrecht und Bildnachweis",
+            "en": "Urheberrecht und Bildnachweis"
           },
           "body": {
-            "de": "Die Urheber- und alle anderen Rechte an Inhalten, Bildern, Fotos oder anderen Dateien auf der Website gehören ausschliesslich der Firma Bhend Architektur AG oder den speziell genannten Rechtsinhabern. Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung der Urheberrechtsträger im Voraus einzuholen.",
-            "en": "Die Urheber- und alle anderen Rechte an Inhalten, Bildern, Fotos oder anderen Dateien auf der Website gehören ausschliesslich der Firma Bhend Architektur AG oder den speziell genannten Rechtsinhabern. Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung der Urheberrechtsträger im Voraus einzuholen."
+            "de": "Texte, Pläne, Visualisierungen und Fotos dieser Website sind urheberrechtlich geschützt und gehören der Bhend Architektur AG oder den genannten Urhebern. Eine Verwendung, Vervielfältigung oder Weitergabe braucht unsere vorherige schriftliche Zustimmung.",
+            "en": "Texte, Pläne, Visualisierungen und Fotos dieser Website sind urheberrechtlich geschützt und gehören der Bhend Architektur AG oder den genannten Urhebern. Eine Verwendung, Vervielfältigung oder Weitergabe braucht unsere vorherige schriftliche Zustimmung."
+          }
+        },
+        {
+          "id": "datenschutz",
+          "heading": {
+            "de": "Datenschutz",
+            "en": "Datenschutz"
+          },
+          "body": {
+            "de": "<p>Wie wir Personendaten bearbeiten, steht in unserer <a href=\"/datenschutz\">Datenschutzerklärung</a>.</p><p>Stand: Dezember 2026.</p>",
+            "en": "<p>Wie wir Personendaten bearbeiten, steht in unserer <a href=\"/datenschutz\">Datenschutzerklärung</a>.</p><p>Stand: Dezember 2026.</p>"
           }
         }
       ],

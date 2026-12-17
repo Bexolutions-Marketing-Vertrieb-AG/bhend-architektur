@@ -232,6 +232,11 @@ const fieldClass =
           throw new Error(data.message || failure)
         }
         form.reset()
+        document.dispatchEvent(
+          new CustomEvent("site:track", {
+            detail: { name: "form_success", params: { form_type: "contact" } },
+          }),
+        )
         if (status instanceof HTMLElement) {
           status.textContent = data.message || success
           status.classList.remove("hidden", "text-red-700")

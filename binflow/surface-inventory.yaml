@@ -229,6 +229,28 @@ surfaces:
     sample: "Impressum"
     notes: "Links to /impressum CMS page"
 
+  - bf_id: chrome.footer.datenschutz
+    kind: chrome_denied
+    area: chrome
+    section: footer
+    path: src/components/layout/Footer.astro
+    locator: code:src/components/layout/Footer.astro#datenschutz
+    locales: [de]
+    publication_target: orbitype_pages
+    sample: "Datenschutz"
+    notes: "Links to /datenschutz CMS page"
+
+  - bf_id: chrome.footer.cookieSettings
+    kind: chrome_denied
+    area: chrome
+    section: footer
+    path: src/components/layout/Footer.astro
+    locator: code:src/components/layout/Footer.astro#cookie-settings
+    locales: [de]
+    publication_target: orbitype_pages
+    sample: "Cookie-Einstellungen"
+    notes: "Reopens the cookie banner (CookieBanner.astro)"
+
   - bf_id: chrome.footer.social.linkedin
     kind: chrome_denied
     area: chrome

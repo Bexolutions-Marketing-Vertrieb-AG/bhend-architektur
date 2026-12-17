@@ -65,7 +65,6 @@ export const LEGACY_REDIRECTS: Readonly<Record<string, LegacyRedirect>> = {
   "/bhend-architektur-blog": BLOG,
   "/category/uncategorized": BLOG,
   "/feed": BLOG,
-  "/datenschutz": { to: "/impressum" },
   "/sitemap_index.xml": SITEMAP,
   "/post-sitemap.xml": SITEMAP,
   "/page-sitemap.xml": SITEMAP,
