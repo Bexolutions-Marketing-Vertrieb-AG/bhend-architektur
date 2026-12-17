@@ -1,5 +1,6 @@
 ---
 // SectionImpressum.astro — legal notice: sticky photo + contact + text blocks
+import BlogRichField from "~/components/blog/BlogRichField.astro"
 import { translate } from "~/lib/i18n"
 import { bf } from "~/lib/bf"
 import { resolveReservationHref } from "~/lib/reservation"
@@ -66,7 +67,12 @@ const phoneHref = telTarget
 <section class="bg-white" {...bf(`${section}.shell`, "container", section)}>
   <div class="container-wide py-section-sm md:py-section">
     <div
-      class="grid items-start gap-10 lg:grid-cols-[minmax(0,479fr)_minmax(0,582fr)] lg:gap-16"
+      class:list={[
+        "grid items-start gap-10",
+        image
+          ? "lg:grid-cols-[minmax(0,479fr)_minmax(0,582fr)] lg:gap-16"
+          : "mx-auto max-w-3xl",
+      ]}
     >
       {
         image && (
@@ -159,16 +165,15 @@ const phoneHref = telTarget
                   </h2>
                 )}
                 {body && (
-                  <p
-                    class="section-lead whitespace-pre-line"
+                  <div
                     {...bf(
                       `${section}.block.${blockId}.body`,
                       "style_target",
                       section,
                     )}
                   >
-                    {body}
-                  </p>
+                    <BlogRichField value={body} />
+                  </div>
                 )}
               </article>
             )

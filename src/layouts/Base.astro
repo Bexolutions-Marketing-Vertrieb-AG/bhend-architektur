@@ -1,4 +1,5 @@
 ---
+import CookieBanner from "~/components/layout/CookieBanner.astro"
 import ConsentScripts from "~/components/layout/ConsentScripts.astro"
 import Footer from "~/components/layout/Footer.astro"
 import Navigation from "~/components/layout/Navigation.astro"
@@ -82,6 +83,10 @@ const orgGraph = {
     </script>
     <meta charset="utf-8" />
     <meta
+      name="google-site-verification"
+      content="dQYduhE1FiD_gAAdrjoNSS-ULnbY1RNHUJ-E9IxFF-U"
+    />
+    <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
@@ -100,5 +105,6 @@ const orgGraph = {
     <Navigation locale={locale} />
     <slot />
     <Footer locale={locale} />
+    <CookieBanner />
   </body>
 </html>

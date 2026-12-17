@@ -15,6 +15,7 @@ test.describe("zero client JS", () => {
     // Dev server injects Vite HMR clients — exclude those.
     // Production build is asserted separately via static output; here we
     // assert no third-party / GTM scripts and no framework islands.
+    // GA4 gtag.js is only injected after cookie consent (cookie-banner.spec.ts).
     const thirdParty = srcs.filter(
       (src) =>
         src.includes("googletagmanager") ||

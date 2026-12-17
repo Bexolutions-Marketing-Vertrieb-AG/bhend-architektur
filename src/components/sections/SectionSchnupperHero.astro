@@ -239,6 +239,14 @@ const alt = translate(imageAlt, locale) || headline
                 data.message || "Danke — wir haben deine Bewerbung erhalten."
             }
             form.reset()
+            document.dispatchEvent(
+              new CustomEvent("site:track", {
+                detail: {
+                  name: "form_success",
+                  params: { form_type: "application" },
+                },
+              }),
+            )
             const defaultType = form.dataset.defaultType
             if (defaultType) {
               const radio = form.querySelector<HTMLInputElement>(

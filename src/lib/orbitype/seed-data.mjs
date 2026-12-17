@@ -6,6 +6,7 @@ import {
   buildSeedProjectPosts,
 } from "./seed-projects.mjs"
 import { buildSeedBlogPosts } from "./seed-blog.mjs"
+import { datenschutzSections } from "./seed-datenschutz.mjs"
 import { impressumSections } from "./seed-impressum.mjs"
 import { kontaktSections, MAP_EMBED } from "./seed-kontakt.mjs"
 
@@ -1215,6 +1216,28 @@ export function buildSeedPages({
       created_at: now(),
       updated_at: now(),
       sections: impressumSections(),
+    },
+    {
+      id: "seed-datenschutz",
+      slug: "datenschutz",
+      title: {
+        de: "Datenschutzerklärung",
+        en: "Privacy policy",
+      },
+      lead: {
+        de: "Wie die Bhend Architektur AG Personendaten auf dieser Website bearbeitet",
+        en: "How Bhend Architektur AG processes personal data on this website",
+      },
+      img: "/images/impressum/photo.jpg",
+      keywords: ["datenschutz", "datenschutzerklärung", "rechtliches"],
+      head: {
+        title: "Datenschutzerklärung",
+        description:
+          "Datenschutzerklärung der Bhend Architektur AG, Oftringen: Welche Daten wir auf dieser Website bearbeiten, wozu, wie lange und welche Rechte Sie haben.",
+      },
+      created_at: now(),
+      updated_at: now(),
+      sections: datenschutzSections(),
     },
     {
       id: "seed-kontakt",
